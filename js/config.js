@@ -12,6 +12,9 @@ window.TIENDA = {
   // Texto que aparece junto al título de "Ofertas Relámpago y Combos".
   textoOfertas: "Válido hoy hasta las 22:00 h",
 
+  // Aviso que se muestra junto a los productos con alcohol: true (catálogo y carrito).
+  avisoAlcohol: "Venta de bebidas alcohólicas solo a mayores de 18 años. Se puede pedir documento al momento de la entrega.",
+
   // Zonas y franjas de entrega que puede elegir el cliente.
   zonas: [
     "Pocitos · Hoy 16–18 h",
@@ -28,6 +31,7 @@ window.TIENDA = {
     { nombre: "Ofertas", icono: "local_offer" },
     { nombre: "Almacén", icono: "kitchen" },
     { nombre: "Bebidas", icono: "local_drink" },
+    { nombre: "Bebidas Alcohólicas", icono: "wine_bar" },
     { nombre: "Lácteos y Frescos", icono: "egg_alt" },
     { nombre: "Frutas y Verduras", icono: "nutrition" },
     { nombre: "Panadería", icono: "bakery_dining" },

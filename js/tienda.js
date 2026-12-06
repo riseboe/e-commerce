@@ -132,6 +132,8 @@
     panelPie: $("#cart-foot"),
     panelTotal: $("#cart-drawer-total"),
     panelZona: $("#cart-drawer-zone"),
+    avisoCatalogo: $("#alcohol-notice"),
+    avisoCarrito: $("#cart-alcohol-note"),
     pedidoLink: $("#checkout-link"),
     soporteLink: $("#support-link")
   };
@@ -322,6 +324,8 @@
     el.catalogoMeta.textContent = items.length + (items.length === 1 ? " producto" : " productos");
     el.catalogoGrid.innerHTML = items.map(htmlTarjetaProducto).join("");
 
+    el.avisoCatalogo.hidden = !items.some((p) => p.alcohol);
+
     el.vacio.hidden = items.length > 0;
     if (items.length === 0) {
       el.vacioTexto.textContent = consulta
@@ -358,8 +362,13 @@
       "¡Hola! Quiero hacer este pedido en " + (CFG.nombre || "la tienda") + ":\n\n" +
       lineas.join("\n") +
       "\n\nTotal: " + formatoPrecio(totales().monto) +
-      "\nZona de entrega: " + ZONAS[estado.zona]
+      "\nZona de entrega: " + ZONAS[estado.zona] +
+      (hayAlcoholEnCarrito() ? "\nEl pedido incluye bebidas alcohólicas (entrega solo a mayores de 18 años)." : "")
     );
+  }
+
+  function hayAlcoholEnCarrito() {
+    return Array.from(carrito.keys()).some((id) => porId.get(id) && porId.get(id).alcohol);
   }
 
   function enlaceWhatsApp(texto) {
@@ -398,6 +407,7 @@
       })
       .join("");
 
+    el.avisoCarrito.hidden = !hayAlcoholEnCarrito();
     el.panelTotal.textContent = formatoPrecio(totales().monto);
     el.panelZona.textContent = ZONAS[estado.zona];
     el.pedidoLink.href = vacio ? enlaceWhatsApp("") : enlaceWhatsApp(mensajePedido());
@@ -548,7 +558,10 @@
   });
 
   // ---------- Inicio ----------
-  el.soporteLink.href = enlaceWhatsApp("¡Hola! Necesito ayuda con mi pedido.");
+  document.querySelectorAll(".alcohol-text").forEach((nodo) => {
+    nodo.textContent = CFG.avisoAlcohol || "Venta de bebidas alcohólicas solo a mayores de 18 años.";
+  });
+  el.soporteLink.href =enlaceWhatsApp("¡Hola! Necesito ayuda con mi pedido.");
   el.panel.setAttribute("inert", "");
   dibujarCategorias();
   dibujarMenuZona();
