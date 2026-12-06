@@ -1,0 +1,39 @@
+// MercadoFresco — Configuración general de la tienda
+// Editá este archivo para cambiar WhatsApp, zonas de entrega y categorías.
+
+window.TIENDA = {
+  nombre: "MercadoFresco",
+
+  // Número de WhatsApp que recibe los pedidos.
+  // Formato: código de país + número, sin "+", espacios ni guiones.
+  // Ejemplo Uruguay: "59899123456". Si lo dejás vacío, WhatsApp pide elegir el contacto.
+  whatsapp: "",
+
+  // Texto que aparece junto al título de "Ofertas Relámpago y Combos".
+  textoOfertas: "Válido hoy hasta las 22:00 h",
+
+  // Zonas y franjas de entrega que puede elegir el cliente.
+  zonas: [
+    "Pocitos · Hoy 16–18 h",
+    "La Blanqueada · Hoy 18–20 h",
+    "Cordón · Mañana 09–11 h",
+    "Parque Rodó · Mañana 11–13 h"
+  ],
+
+  // Categorías del menú. "Todos" y "Ofertas" son especiales: no cambies su nombre.
+  // El nombre de cada categoría debe coincidir EXACTO con el campo "categoria" de productos.js.
+  // Iconos disponibles: https://fonts.google.com/icons
+  categorias: [
+    { nombre: "Todos", icono: "storefront" },
+    { nombre: "Ofertas", icono: "local_offer" },
+    { nombre: "Almacén", icono: "kitchen" },
+    { nombre: "Bebidas", icono: "local_drink" },
+    { nombre: "Lácteos y Frescos", icono: "egg_alt" },
+    { nombre: "Frutas y Verduras", icono: "nutrition" },
+    { nombre: "Panadería", icono: "bakery_dining" },
+    { nombre: "Congelados", icono: "ac_unit" }
+  ],
+
+  // Prefijo para guardar el carrito en el navegador. No hace falta tocarlo.
+  claveGuardado: "mercadofresco"
+};

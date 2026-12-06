@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MercadoFresco — Supermercado online con entrega en el día.">
   <title>MercadoFresco — Supermercado Online</title>
   <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400..900&family=Radio+Canada+Big:wght@400..700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
@@ -30,7 +31,7 @@
         <div class="search-wrap">
           <form id="search-form" class="search-form" role="search">
             <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
-            <input id="search-input" class="search-input" type="search" aria-label="Buscar productos" placeholder="Buscar frutas, lácteos, bebidas, ofertas...">
+            <input id="search-input" class="search-input" type="search" aria-label="Buscar productos" placeholder="Buscar frutas, lácteos, bebidas, ofertas..." autocomplete="off">
             <button type="submit" class="search-submit" aria-label="Buscar">
               <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
             </button>
@@ -39,56 +40,30 @@
 
         <!-- Zona de entrega y Carrito -->
         <div class="header-actions">
-          <button id="delivery-zone-btn" class="delivery-btn" type="button">
-            <span class="material-symbols-outlined icon-pin" aria-hidden="true">location_on</span>
-            <span class="delivery-info">
-              <span class="delivery-label">Zona de entrega</span>
-              <span id="delivery-zone-label" class="delivery-value">Pocitos · Hoy 16–18 h</span>
-            </span>
-            <span class="material-symbols-outlined delivery-chevron" aria-hidden="true">expand_more</span>
-          </button>
+          <div class="zone-wrap">
+            <button id="delivery-zone-btn" class="delivery-btn" type="button" data-action="menu-zona" aria-haspopup="listbox" aria-expanded="false" aria-controls="zone-menu">
+              <span class="material-symbols-outlined icon-pin" aria-hidden="true">location_on</span>
+              <span class="delivery-info">
+                <span class="delivery-label">Zona de entrega</span>
+                <span id="delivery-zone-label" class="delivery-value"></span>
+              </span>
+              <span class="material-symbols-outlined delivery-chevron" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="zone-menu" class="zone-menu" role="listbox" aria-label="Elegí tu zona y franja de entrega" hidden></div>
+          </div>
 
-          <button id="cart-btn" class="cart-btn" type="button">
+          <button id="cart-btn" class="cart-btn" type="button" data-action="abrir-carrito" aria-label="Abrir carrito">
             <span class="material-symbols-outlined" aria-hidden="true">shopping_cart</span>
-            <span id="cart-count" class="cart-badge tabular-nums" role="status">1</span>
-            <span id="cart-total" class="tabular-nums">$1.450</span>
+            <span id="cart-count" class="cart-badge tabular-nums">0</span>
+            <span id="cart-total" class="tabular-nums">$0</span>
           </button>
         </div>
 
       </div>
 
-      <!-- Menú de Pasillos / Categorías rápidas -->
+      <!-- Menú de Pasillos / Categorías (se genera desde js/config.js) -->
       <nav aria-label="Pasillos y categorías rápidas" class="categories-nav">
-        <div class="container categories-list">
-          <button type="button" data-category="Ofertas" class="category-pill is-active">
-            <span class="material-symbols-outlined" aria-hidden="true">local_offer</span>
-            <span>Ofertas</span>
-          </button>
-          <button type="button" data-category="Almacén" class="category-pill">
-            <span class="material-symbols-outlined" aria-hidden="true">kitchen</span>
-            <span>Almacén</span>
-          </button>
-          <button type="button" data-category="Bebidas" class="category-pill">
-            <span class="material-symbols-outlined" aria-hidden="true">local_drink</span>
-            <span>Bebidas</span>
-          </button>
-          <button type="button" data-category="Lácteos y Frescos" class="category-pill">
-            <span class="material-symbols-outlined" aria-hidden="true">egg_alt</span>
-            <span>Lácteos y Frescos</span>
-          </button>
-          <button type="button" data-category="Frutas y Verduras" class="category-pill">
-            <span class="material-symbols-outlined" aria-hidden="true">nutrition</span>
-            <span>Frutas y Verduras</span>
-          </button>
-          <button type="button" data-category="Panadería" class="category-pill">
-            <span class="material-symbols-outlined" aria-hidden="true">bakery_dining</span>
-            <span>Panadería</span>
-          </button>
-          <button type="button" data-category="Congelados" class="category-pill">
-            <span class="material-symbols-outlined" aria-hidden="true">ac_unit</span>
-            <span>Congelados</span>
-          </button>
-        </div>
+        <div id="categories-list" class="container categories-list"></div>
       </nav>
     </header>
 
@@ -106,7 +81,7 @@
           <p class="hero-subtitle">
             Llená tu despensa semanal con precios cuidados y recibí todo hoy mismo en franjas de 2 horas.
           </p>
-          <a href="#ofertas-relampago" class="hero-cta">
+          <a href="#catalogo" class="hero-cta" data-action="ir-categoria" data-categoria="Ofertas">
             <span>Ver ofertas</span>
             <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
           </a>
@@ -116,149 +91,37 @@
         </div>
       </section>
 
-      <!-- Carrusel de Ofertas Relámpago / Combos -->
-      <section id="ofertas-relampago" aria-labelledby="heading-combos" class="section-block">
+      <!-- Ofertas Relámpago / Combos (productos con combo: true) -->
+      <section id="ofertas-relampago" aria-labelledby="heading-combos" class="section-block" hidden>
         <div class="section-header">
           <div class="section-title-wrap">
             <span class="live-dot" aria-hidden="true"></span>
             <h2 id="heading-combos" class="section-title">Ofertas Relámpago y Combos</h2>
           </div>
-          <span class="section-meta tabular-nums">Válido hoy hasta las 22:00 h</span>
+          <span id="combos-meta" class="section-meta tabular-nums"></span>
         </div>
-
-        <div class="combos-grid">
-          <!-- Combo 1 -->
-          <article class="combo-card" data-product-id="combo-1" data-price="3200">
-            <img class="combo-img" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=300&q=80" alt="Combo Saludable Semanal">
-            <div class="combo-body">
-              <div class="card-meta-row">
-                <span class="brand-label">Huerta Directa</span>
-                <span class="badge-offer badge-offer--solid">-25%</span>
-              </div>
-              <h3 class="product-title">Bolsón Estación 5 kg (Frutas y Verduras)</h3>
-              <div class="combo-footer">
-                <p class="price-text tabular-nums">$3.200</p>
-                <button type="button" class="btn-add" data-step="inc">Agregar</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Combo 2 -->
-          <article class="combo-card" data-product-id="combo-2" data-price="2450">
-            <img class="combo-img" src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=300&q=80" alt="Combo Desayuno Artesanal">
-            <div class="combo-body">
-              <div class="card-meta-row">
-                <span class="brand-label">Panadería Central</span>
-                <span class="badge-offer badge-offer--solid">2x1</span>
-              </div>
-              <h3 class="product-title">Pack Desayuno: Pan Masa Madre + Café</h3>
-              <div class="combo-footer">
-                <p class="price-text tabular-nums">$2.450</p>
-                <button type="button" class="btn-add" data-step="inc">Agregar</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Combo 3 -->
-          <article class="combo-card" data-product-id="combo-3" data-price="1890">
-            <img class="combo-img" src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=300&q=80" alt="Pack Bebidas Refrescantes">
-            <div class="combo-body">
-              <div class="card-meta-row">
-                <span class="brand-label">Pack Ahorro</span>
-                <span class="badge-offer badge-offer--soft">Ahorrá $510</span>
-              </div>
-              <h3 class="product-title">Pack x6 Jugos Naturales Exprimidos 1 L</h3>
-              <div class="combo-footer">
-                <p class="price-text tabular-nums">$1.890</p>
-                <button type="button" class="btn-add" data-step="inc">Agregar</button>
-              </div>
-            </div>
-          </article>
-        </div>
+        <div id="combos-grid" class="combos-grid"></div>
       </section>
 
-      <!-- Grilla de Productos Destacados -->
-      <section aria-labelledby="heading-productos" class="section-block">
+      <!-- Catálogo (se filtra por categoría o búsqueda) -->
+      <section id="catalogo" aria-labelledby="heading-productos" class="section-block">
         <div class="section-header">
           <div class="section-title-wrap">
             <h2 id="heading-productos" class="section-title">Esenciales de la Semana</h2>
           </div>
-          <span class="section-meta">4 productos disponibles</span>
+          <span id="catalog-meta" class="section-meta" role="status"></span>
         </div>
 
-        <div class="products-grid">
-          <!-- Producto 1 -->
-          <article class="product-card" data-product-id="prod-1" data-price="1450">
-            <div class="card-meta-row">
-              <span class="brand-label">La Serenísima</span>
-              <span class="badge-offer badge-offer--soft">-15%</span>
-            </div>
-            <div class="product-img-box">
-              <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=400&q=80" alt="Yogur Griego Natural">
-            </div>
-            <div class="product-info">
-              <h3 class="product-title">Yogur Griego Natural Sin Azúcar 500 g</h3>
-              <p class="price-text tabular-nums">$1.450</p>
-            </div>
-            <div class="product-footer">
-              <button type="button" class="btn-add btn-add--full" data-step="inc">Agregar al carrito</button>
-            </div>
-          </article>
+        <div id="products-grid" class="products-grid"></div>
 
-          <!-- Producto 2 -->
-          <article class="product-card" data-product-id="prod-2" data-price="980">
-            <div class="card-meta-row">
-              <span class="brand-label">Granja del Sol</span>
-            </div>
-            <div class="product-img-box">
-              <img src="https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=400&q=80" alt="Huevos de Campo">
-            </div>
-            <div class="product-info">
-              <h3 class="product-title">Huevos Colorados de Campo Maple x12 u.</h3>
-              <p class="price-text tabular-nums">$980</p>
-            </div>
-            <div class="product-footer">
-              <button type="button" class="btn-add btn-add--full" data-step="inc">Agregar al carrito</button>
-            </div>
-          </article>
-
-          <!-- Producto 3 -->
-          <article class="product-card" data-product-id="prod-3" data-price="1120">
-            <div class="card-meta-row">
-              <span class="brand-label">Huerta Fresca</span>
-              <span class="badge-offer badge-offer--solid">Oferta</span>
-            </div>
-            <div class="product-img-box">
-              <img src="https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=400&q=80" alt="Palta Hass">
-            </div>
-            <div class="product-info">
-              <h3 class="product-title">Palta Hass Seleccionada (Bandeja 500 g)</h3>
-              <p class="price-text tabular-nums">$1.120</p>
-            </div>
-            <div class="product-footer">
-              <button type="button" class="btn-add btn-add--full" data-step="inc">Agregar al carrito</button>
-            </div>
-          </article>
-
-          <!-- Producto 4 -->
-          <article class="product-card" data-product-id="prod-4" data-price="1690">
-            <div class="card-meta-row">
-              <span class="brand-label">Olivos del Sur</span>
-            </div>
-            <div class="product-img-box">
-              <img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=400&q=80" alt="Aceite de Oliva Virgen Extra">
-            </div>
-            <div class="product-info">
-              <h3 class="product-title">Aceite de Oliva Virgen Extra Botella 500 ml</h3>
-              <p class="price-text tabular-nums">$1.690</p>
-            </div>
-            <div class="product-footer">
-              <button type="button" class="btn-add btn-add--full" data-step="inc">Agregar al carrito</button>
-            </div>
-          </article>
+        <div id="empty-state" class="empty-state" hidden>
+          <span class="material-symbols-outlined" aria-hidden="true">search_off</span>
+          <p id="empty-text"></p>
+          <button type="button" class="btn-add" data-action="categoria" data-categoria="Todos">Ver todos los productos</button>
         </div>
       </section>
 
+      <noscript><p class="empty-state">Necesitás activar JavaScript para ver los productos.</p></noscript>
     </main>
 
     <!-- Pie de página (Footer) -->
@@ -294,7 +157,7 @@
             <h3>¿Necesitás ayuda?</h3>
           </div>
           <p class="footer-text">Escribinos por WhatsApp y te asistimos con tu pedido al instante.</p>
-          <a href="#top" class="whatsapp-btn">
+          <a id="support-link" href="https://wa.me/" class="whatsapp-btn" target="_blank" rel="noopener">
             <span class="material-symbols-outlined" aria-hidden="true">chat</span>
             <span>Contactar soporte</span>
           </a>
@@ -304,6 +167,46 @@
 
   </div>
 
+  <!-- Fondo oscuro y panel lateral del carrito -->
+  <div id="overlay" class="overlay" data-action="cerrar-carrito"></div>
+
+  <aside id="cart-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true">
+    <div class="drawer-head">
+      <h2 id="cart-title" class="drawer-title">Tu carrito</h2>
+      <button type="button" class="icon-btn" data-action="cerrar-carrito" aria-label="Cerrar carrito">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div id="cart-empty" class="cart-empty">
+        <span class="material-symbols-outlined" aria-hidden="true">shopping_cart</span>
+        <p>Tu carrito está vacío.</p>
+        <button type="button" class="btn-add" data-action="seguir">Seguir comprando</button>
+      </div>
+      <ul id="cart-lines" class="cart-lines" hidden></ul>
+    </div>
+
+    <div id="cart-foot" class="drawer-foot" hidden>
+      <div class="drawer-row">
+        <span class="drawer-row-label">Entrega</span>
+        <span id="cart-drawer-zone" class="drawer-row-value"></span>
+      </div>
+      <div class="drawer-row drawer-row--total">
+        <span>Total</span>
+        <span id="cart-drawer-total" class="tabular-nums"></span>
+      </div>
+      <a id="checkout-link" class="btn-checkout" href="https://wa.me/" target="_blank" rel="noopener">
+        <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+        <span>Enviar pedido por WhatsApp</span>
+      </a>
+      <button type="button" class="link-btn link-btn--center" data-action="vaciar">Vaciar carrito</button>
+    </div>
+  </aside>
+
+  <!-- Orden importante: primero los datos, después la lógica -->
+  <script src="js/config.js" defer></script>
+  <script src="js/productos.js" defer></script>
   <script src="js/tienda.js" defer></script>
 </body>
 </html>
