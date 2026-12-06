@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MercadoFresco — Supermercado Online</title>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400..900&family=Radio+Canada+Big:wght@400..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/tienda.css">
+</head>
+<body>
+  <div class="page-shell">
+
+    <!-- Barra superior fija (Sticky Header) -->
+    <header class="site-header">
+      <div class="container header-bar">
+
+        <!-- Logo -->
+        <a href="#top" class="brand">
+          <span class="brand-mark">
+            <span class="material-symbols-outlined" aria-hidden="true">eco</span>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">MercadoFresco</span>
+            <span class="brand-tagline">Súper diario online</span>
+          </span>
+        </a>
+
+        <!-- Barra de búsqueda central -->
+        <div class="search-wrap">
+          <form id="search-form" class="search-form" role="search">
+            <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
+            <input id="search-input" class="search-input" type="search" aria-label="Buscar productos" placeholder="Buscar frutas, lácteos, bebidas, ofertas...">
+            <button type="submit" class="search-submit" aria-label="Buscar">
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Zona de entrega y Carrito -->
+        <div class="header-actions">
+          <button id="delivery-zone-btn" class="delivery-btn" type="button">
+            <span class="material-symbols-outlined icon-pin" aria-hidden="true">location_on</span>
+            <span class="delivery-info">
+              <span class="delivery-label">Zona de entrega</span>
+              <span id="delivery-zone-label" class="delivery-value">Pocitos · Hoy 16–18 h</span>
+            </span>
+            <span class="material-symbols-outlined delivery-chevron" aria-hidden="true">expand_more</span>
+          </button>
+
+          <button id="cart-btn" class="cart-btn" type="button">
+            <span class="material-symbols-outlined" aria-hidden="true">shopping_cart</span>
+            <span id="cart-count" class="cart-badge tabular-nums" role="status">1</span>
+            <span id="cart-total" class="tabular-nums">$1.450</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Menú de Pasillos / Categorías rápidas -->
+      <nav aria-label="Pasillos y categorías rápidas" class="categories-nav">
+        <div class="container categories-list">
+          <button type="button" data-category="Ofertas" class="category-pill is-active">
+            <span class="material-symbols-outlined" aria-hidden="true">local_offer</span>
+            <span>Ofertas</span>
+          </button>
+          <button type="button" data-category="Almacén" class="category-pill">
+            <span class="material-symbols-outlined" aria-hidden="true">kitchen</span>
+            <span>Almacén</span>
+          </button>
+          <button type="button" data-category="Bebidas" class="category-pill">
+            <span class="material-symbols-outlined" aria-hidden="true">local_drink</span>
+            <span>Bebidas</span>
+          </button>
+          <button type="button" data-category="Lácteos y Frescos" class="category-pill">
+            <span class="material-symbols-outlined" aria-hidden="true">egg_alt</span>
+            <span>Lácteos y Frescos</span>
+          </button>
+          <button type="button" data-category="Frutas y Verduras" class="category-pill">
+            <span class="material-symbols-outlined" aria-hidden="true">nutrition</span>
+            <span>Frutas y Verduras</span>
+          </button>
+          <button type="button" data-category="Panadería" class="category-pill">
+            <span class="material-symbols-outlined" aria-hidden="true">bakery_dining</span>
+            <span>Panadería</span>
+          </button>
+          <button type="button" data-category="Congelados" class="category-pill">
+            <span class="material-symbols-outlined" aria-hidden="true">ac_unit</span>
+            <span>Congelados</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Contenido principal -->
+    <main id="top" class="container main-content">
+
+      <!-- Banner promocional (Hero) -->
+      <section aria-label="Promoción semanal" class="hero-banner">
+        <div class="hero-copy">
+          <div class="hero-pill">
+            <span class="material-symbols-outlined" aria-hidden="true">local_shipping</span>
+            <span>Envío gratis en tu primera compra</span>
+          </div>
+          <h1 class="hero-title">20% OFF en Bebidas y Almacén</h1>
+          <p class="hero-subtitle">
+            Llená tu despensa semanal con precios cuidados y recibí todo hoy mismo en franjas de 2 horas.
+          </p>
+          <a href="#ofertas-relampago" class="hero-cta">
+            <span>Ver ofertas</span>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+        <div class="hero-media">
+          <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=80" alt="Canasta con frutas y verduras frescas de MercadoFresco">
+        </div>
+      </section>
+
+      <!-- Carrusel de Ofertas Relámpago / Combos -->
+      <section id="ofertas-relampago" aria-labelledby="heading-combos" class="section-block">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="live-dot" aria-hidden="true"></span>
+            <h2 id="heading-combos" class="section-title">Ofertas Relámpago y Combos</h2>
+          </div>
+          <span class="section-meta tabular-nums">Válido hoy hasta las 22:00 h</span>
+        </div>
+
+        <div class="combos-grid">
+          <!-- Combo 1 -->
+          <article class="combo-card" data-product-id="combo-1" data-price="3200">
+            <img class="combo-img" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=300&q=80" alt="Combo Saludable Semanal">
+            <div class="combo-body">
+              <div class="card-meta-row">
+                <span class="brand-label">Huerta Directa</span>
+                <span class="badge-offer badge-offer--solid">-25%</span>
+              </div>
+              <h3 class="product-title">Bolsón Estación 5 kg (Frutas y Verduras)</h3>
+              <div class="combo-footer">
+                <p class="price-text tabular-nums">$3.200</p>
+                <button type="button" class="btn-add" data-step="inc">Agregar</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Combo 2 -->
+          <article class="combo-card" data-product-id="combo-2" data-price="2450">
+            <img class="combo-img" src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=300&q=80" alt="Combo Desayuno Artesanal">
+            <div class="combo-body">
+              <div class="card-meta-row">
+                <span class="brand-label">Panadería Central</span>
+                <span class="badge-offer badge-offer--solid">2x1</span>
+              </div>
+              <h3 class="product-title">Pack Desayuno: Pan Masa Madre + Café</h3>
+              <div class="combo-footer">
+                <p class="price-text tabular-nums">$2.450</p>
+                <button type="button" class="btn-add" data-step="inc">Agregar</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Combo 3 -->
+          <article class="combo-card" data-product-id="combo-3" data-price="1890">
+            <img class="combo-img" src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=300&q=80" alt="Pack Bebidas Refrescantes">
+            <div class="combo-body">
+              <div class="card-meta-row">
+                <span class="brand-label">Pack Ahorro</span>
+                <span class="badge-offer badge-offer--soft">Ahorrá $510</span>
+              </div>
+              <h3 class="product-title">Pack x6 Jugos Naturales Exprimidos 1 L</h3>
+              <div class="combo-footer">
+                <p class="price-text tabular-nums">$1.890</p>
+                <button type="button" class="btn-add" data-step="inc">Agregar</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Grilla de Productos Destacados -->
+      <section aria-labelledby="heading-productos" class="section-block">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <h2 id="heading-productos" class="section-title">Esenciales de la Semana</h2>
+          </div>
+          <span class="section-meta">4 productos disponibles</span>
+        </div>
+
+        <div class="products-grid">
+          <!-- Producto 1 -->
+          <article class="product-card" data-product-id="prod-1" data-price="1450">
+            <div class="card-meta-row">
+              <span class="brand-label">La Serenísima</span>
+              <span class="badge-offer badge-offer--soft">-15%</span>
+            </div>
+            <div class="product-img-box">
+              <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=400&q=80" alt="Yogur Griego Natural">
+            </div>
+            <div class="product-info">
+              <h3 class="product-title">Yogur Griego Natural Sin Azúcar 500 g</h3>
+              <p class="price-text tabular-nums">$1.450</p>
+            </div>
+            <div class="product-footer">
+              <button type="button" class="btn-add btn-add--full" data-step="inc">Agregar al carrito</button>
+            </div>
+          </article>
+
+          <!-- Producto 2 -->
+          <article class="product-card" data-product-id="prod-2" data-price="980">
+            <div class="card-meta-row">
+              <span class="brand-label">Granja del Sol</span>
+            </div>
+            <div class="product-img-box">
+              <img src="https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=400&q=80" alt="Huevos de Campo">
+            </div>
+            <div class="product-info">
+              <h3 class="product-title">Huevos Colorados de Campo Maple x12 u.</h3>
+              <p class="price-text tabular-nums">$980</p>
+            </div>
+            <div class="product-footer">
+              <button type="button" class="btn-add btn-add--full" data-step="inc">Agregar al carrito</button>
+            </div>
+          </article>
+
+          <!-- Producto 3 -->
+          <article class="product-card" data-product-id="prod-3" data-price="1120">
+            <div class="card-meta-row">
+              <span class="brand-label">Huerta Fresca</span>
+              <span class="badge-offer badge-offer--solid">Oferta</span>
+            </div>
+            <div class="product-img-box">
+              <img src="https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=400&q=80" alt="Palta Hass">
+            </div>
+            <div class="product-info">
+              <h3 class="product-title">Palta Hass Seleccionada (Bandeja 500 g)</h3>
+              <p class="price-text tabular-nums">$1.120</p>
+            </div>
+            <div class="product-footer">
+              <button type="button" class="btn-add btn-add--full" data-step="inc">Agregar al carrito</button>
+            </div>
+          </article>
+
+          <!-- Producto 4 -->
+          <article class="product-card" data-product-id="prod-4" data-price="1690">
+            <div class="card-meta-row">
+              <span class="brand-label">Olivos del Sur</span>
+            </div>
+            <div class="product-img-box">
+              <img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=400&q=80" alt="Aceite de Oliva Virgen Extra">
+            </div>
+            <div class="product-info">
+              <h3 class="product-title">Aceite de Oliva Virgen Extra Botella 500 ml</h3>
+              <p class="price-text tabular-nums">$1.690</p>
+            </div>
+            <div class="product-footer">
+              <button type="button" class="btn-add btn-add--full" data-step="inc">Agregar al carrito</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Pie de página (Footer) -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-col">
+          <div class="footer-heading">
+            <span class="material-symbols-outlined" aria-hidden="true">local_shipping</span>
+            <h3>Envíos en el día</h3>
+          </div>
+          <p class="footer-text">Entregamos de lunes a domingo de 08:00 a 22:00 h en franjas programadas.</p>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-heading">
+            <span class="material-symbols-outlined" aria-hidden="true">verified</span>
+            <h3>Garantía de frescura</h3>
+          </div>
+          <p class="footer-text">Si un producto fresco no cumple tus expectativas, lo reemplazamos sin cargo.</p>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-heading">
+            <span class="material-symbols-outlined" aria-hidden="true">credit_card</span>
+            <h3>Medios de pago</h3>
+          </div>
+          <p class="footer-text">Aceptamos tarjetas de débito, crédito, transferencias y billeteras digitales.</p>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-heading">
+            <span class="material-symbols-outlined" aria-hidden="true">support_agent</span>
+            <h3>¿Necesitás ayuda?</h3>
+          </div>
+          <p class="footer-text">Escribinos por WhatsApp y te asistimos con tu pedido al instante.</p>
+          <a href="#top" class="whatsapp-btn">
+            <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+            <span>Contactar soporte</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="js/tienda.js" defer></script>
+</body>
+</html>
