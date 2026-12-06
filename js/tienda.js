@@ -109,6 +109,9 @@
   // ---------- Referencias al DOM ----------
   const el = {
     categorias: $("#categories-list"),
+    menu: $("#menu-drawer"),
+    menuLista: $("#menu-list"),
+    menuActual: $("#menu-current"),
     combosSeccion: $("#ofertas-relampago"),
     combosGrid: $("#combos-grid"),
     combosMeta: $("#combos-meta"),
@@ -302,13 +305,34 @@
     ).join("");
   }
 
+  function contarCategoria(nombre) {
+    if (nombre === "Ofertas") return PRODUCTOS.filter((p) => p.oferta).length;
+    return PRODUCTOS.filter((p) => p.categoria === nombre).length;
+  }
+
+  // Panel lateral (hamburguesa): todas las categorías con icono y cantidad de productos
+  function dibujarMenu() {
+    el.menuLista.innerHTML = CATEGORIAS.map((c) => {
+      const cuenta =
+        c.nombre === "Todos" ? "" : '<span class="menu-item-count tabular-nums">' + contarCategoria(c.nombre) + "</span>";
+      return (
+        "<li>" +
+        '<button type="button" class="menu-item" data-action="categoria" data-categoria="' + esc(c.nombre) + '">' +
+        '<span class="material-symbols-outlined" aria-hidden="true">' + esc(c.icono || "category") + "</span>" +
+        "<span>" + esc(c.nombre) + "</span>" + cuenta +
+        "</button></li>"
+      );
+    }).join("");
+  }
+
   function marcarCategoriaActiva() {
     const buscando = estado.busqueda.trim() !== "";
-    el.categorias.querySelectorAll(".category-pill").forEach((pill) => {
-      const activa = !buscando && pill.dataset.categoria === estado.categoria;
-      pill.classList.toggle("is-active", activa);
-      pill.setAttribute("aria-pressed", activa ? "true" : "false");
+    document.querySelectorAll(".category-pill, .menu-item").forEach((boton) => {
+      const activa = !buscando && boton.dataset.categoria === estado.categoria;
+      boton.classList.toggle("is-active", activa);
+      boton.setAttribute("aria-pressed", activa ? "true" : "false");
     });
+    el.menuActual.textContent = buscando ? "Búsqueda" : estado.categoria;
   }
 
   function dibujarCatalogo() {
@@ -413,27 +437,42 @@
     el.pedidoLink.href = vacio ? enlaceWhatsApp("") : enlaceWhatsApp(mensajePedido());
   }
 
-  function abrirPanel() {
+  // Paneles laterales (carrito a la derecha, categorías a la izquierda) comparten el fondo oscuro
+  function abrirCapa(capa) {
     ultimoFoco = document.activeElement;
-    dibujarPanel();
-    el.panel.classList.add("is-open");
-    el.panel.removeAttribute("inert");
-    el.panel.setAttribute("aria-hidden", "false");
+    capa.classList.add("is-open");
+    capa.removeAttribute("inert");
+    capa.setAttribute("aria-hidden", "false");
     el.fondo.classList.add("is-open");
     document.body.classList.add("no-scroll");
     cerrarMenuZona();
-    const cerrar = $("[data-action='cerrar-carrito']", el.panel);
+    const cerrar = $(".icon-btn", capa);
     if (cerrar) cerrar.focus();
   }
 
-  function cerrarPanel() {
-    if (!el.panel.classList.contains("is-open")) return;
-    el.panel.classList.remove("is-open");
-    el.panel.setAttribute("inert", "");
-    el.panel.setAttribute("aria-hidden", "true");
+  function cerrarCapas() {
+    let habiaAbierta = false;
+    [el.panel, el.menu].forEach((capa) => {
+      if (capa.classList.contains("is-open")) {
+        habiaAbierta = true;
+        capa.classList.remove("is-open");
+        capa.setAttribute("inert", "");
+        capa.setAttribute("aria-hidden", "true");
+      }
+    });
+    if (!habiaAbierta) return;
     el.fondo.classList.remove("is-open");
     document.body.classList.remove("no-scroll");
     if (ultimoFoco && typeof ultimoFoco.focus === "function") ultimoFoco.focus();
+  }
+
+  function abrirPanel() {
+    dibujarPanel();
+    abrirCapa(el.panel);
+  }
+
+  function cerrarPanel() {
+    cerrarCapas();
   }
 
   // ---------- Zona de entrega ----------
@@ -491,6 +530,13 @@
         break;
       case "categoria":
         irACategoria(boton.dataset.categoria);
+        if (boton.closest("#menu-drawer")) {
+          cerrarCapas();
+          $("#catalogo").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        break;
+      case "abrir-menu":
+        abrirCapa(el.menu);
         break;
       case "ir-categoria":
         evento.preventDefault();
@@ -501,7 +547,9 @@
         abrirPanel();
         break;
       case "cerrar-carrito":
-        cerrarPanel();
+      case "cerrar-menu":
+      case "cerrar-capas":
+        cerrarCapas();
         break;
       case "vaciar":
         vaciarCarrito();
@@ -563,7 +611,9 @@
   });
   el.soporteLink.href =enlaceWhatsApp("¡Hola! Necesito ayuda con mi pedido.");
   el.panel.setAttribute("inert", "");
+  el.menu.setAttribute("inert", "");
   dibujarCategorias();
+  dibujarMenu();
   dibujarMenuZona();
   dibujarCombos();
   dibujarCatalogo();

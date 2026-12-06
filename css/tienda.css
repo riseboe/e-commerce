@@ -1266,3 +1266,353 @@ body.no-scroll {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+/* ==========================================================================
+   Ajustes responsive (van al final para tener prioridad sobre lo anterior)
+   ========================================================================== */
+
+/* Base: evitar desbordes en cualquier tamaño */
+.combo-card,
+.product-card {
+  min-width: 0;
+}
+
+.combo-footer {
+  flex-wrap: wrap;
+}
+
+.badge-offer {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.brand-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.product-title {
+  overflow-wrap: anywhere;
+}
+
+.section-header {
+  flex-wrap: wrap;
+}
+
+.section-meta {
+  white-space: normal;
+}
+
+.hero-media {
+  background-color: var(--color-primary-container);
+}
+
+.categories-list {
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.categories-list::-webkit-scrollbar {
+  display: none;
+}
+
+.drawer {
+  height: 100%;
+  height: 100dvh;
+}
+
+.drawer-foot {
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+
+/* Celulares (hasta 639 px) */
+@media (max-width: 639px) {
+  .main-content {
+    gap: 32px;
+    padding-top: 16px;
+  }
+
+  .hero-copy {
+    padding: 20px;
+  }
+
+  .hero-media {
+    height: 180px;
+  }
+
+  .section-title {
+    font-size: 20px;
+    line-height: 26px;
+  }
+
+  /* El tamaño 16 px evita el zoom automático de iPhone al tocar el buscador */
+  .search-input {
+    font-size: 16px;
+  }
+
+  /* Menú de zona: ocupa el ancho de la pantalla, debajo del encabezado */
+  .header-bar {
+    position: relative;
+  }
+
+  .zone-wrap {
+    position: static;
+  }
+
+  .zone-menu {
+    left: 16px;
+    right: 16px;
+    top: calc(100% - 6px);
+    min-width: 0;
+  }
+
+  .products-grid,
+  .combos-grid {
+    gap: 12px;
+  }
+
+  .product-card {
+    padding: 12px;
+    gap: 6px;
+  }
+
+  .product-img-box {
+    height: 128px;
+  }
+
+  .product-title {
+    font-size: 14px;
+    line-height: 18px;
+  }
+
+  .price-text {
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  .combo-card {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .combo-img {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+/* Celulares chicos (hasta 399 px): el total queda en el panel del carrito y el encabezado ocupa menos alto */
+@media (max-width: 399px) {
+  #cart-total {
+    display: none;
+  }
+
+  .header-bar {
+    gap: 10px 8px;
+  }
+}
+
+/* Pantallas muy angostas (hasta 359 px) */
+@media (max-width: 359px) {
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-tagline {
+    display: none;
+  }
+
+  .cart-btn {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+}
+
+/* Tablets (desde 768 px): combos con imagen arriba y 3 productos por fila */
+@media (min-width: 768px) {
+  .combo-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .combo-img {
+    width: 100%;
+    height: 140px;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hero-banner {
+    grid-template-columns: 7fr 5fr;
+  }
+
+  .hero-media {
+    height: 100%;
+    min-height: 260px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .products-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Pantallas táctiles: botones más fáciles de tocar */
+@media (pointer: coarse) {
+  .stepper--sm .stepper-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .stepper-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .link-btn {
+    padding: 10px 8px;
+  }
+
+  .category-pill {
+    padding: 10px 14px;
+  }
+
+  .zone-option {
+    padding: 14px 12px;
+  }
+}
+
+/* ==========================================================================
+   Menú hamburguesa de categorías
+   ========================================================================== */
+
+#catalogo {
+  scroll-margin-top: 150px;
+}
+
+.categories-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.categories-list {
+  flex: 1;
+  min-width: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.menu-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--color-outline-subtle);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 120ms ease-out;
+}
+
+.menu-btn:hover {
+  background-color: var(--color-surface-subtle);
+}
+
+.menu-btn .material-symbols-outlined {
+  font-size: 20px;
+  color: var(--color-primary);
+}
+
+.menu-current {
+  display: none;
+  margin-left: auto;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.drawer--left {
+  right: auto;
+  left: 0;
+  width: min(340px, 100%);
+  transform: translateX(-100%);
+  box-shadow: 12px 0 32px -8px rgba(11, 28, 48, 0.2);
+}
+
+.drawer--left.is-open {
+  transform: none;
+}
+
+.menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 12px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  color: var(--color-text);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms ease-out;
+}
+
+.menu-item .material-symbols-outlined {
+  font-size: 22px;
+  color: var(--color-primary);
+}
+
+.menu-item:hover,
+.menu-item.is-active {
+  background-color: var(--color-fresh-emerald-soft);
+  color: var(--color-on-fresh-emerald-soft);
+}
+
+.menu-item-count {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+/* Celulares y tablets: una sola barra "Categorías" que abre el panel (las píldoras no entran) */
+@media (max-width: 1023px) {
+  .categories-list {
+    display: none;
+  }
+
+  .menu-btn {
+    flex: 1;
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+  }
+
+  .menu-current {
+    display: inline;
+  }
+}

@@ -62,8 +62,15 @@
       </div>
 
       <!-- Menú de Pasillos / Categorías (se genera desde js/config.js) -->
-      <nav aria-label="Pasillos y categorías rápidas" class="categories-nav">
-        <div id="categories-list" class="container categories-list"></div>
+      <nav aria-label="Pasillos y categorías" class="categories-nav">
+        <div class="container categories-bar">
+          <button id="menu-btn" class="menu-btn" type="button" data-action="abrir-menu" aria-haspopup="dialog" aria-controls="menu-drawer">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+            <span>Categorías</span>
+            <span id="menu-current" class="menu-current"></span>
+          </button>
+          <div id="categories-list" class="categories-list"></div>
+        </div>
       </nav>
     </header>
 
@@ -173,7 +180,20 @@
   </div>
 
   <!-- Fondo oscuro y panel lateral del carrito -->
-  <div id="overlay" class="overlay" data-action="cerrar-carrito"></div>
+  <div id="overlay" class="overlay" data-action="cerrar-capas"></div>
+
+  <!-- Panel lateral de categorías (menú hamburguesa) -->
+  <aside id="menu-drawer" class="drawer drawer--left" role="dialog" aria-modal="true" aria-labelledby="menu-title" aria-hidden="true">
+    <div class="drawer-head">
+      <h2 id="menu-title" class="drawer-title">Categorías</h2>
+      <button type="button" class="icon-btn" data-action="cerrar-menu" aria-label="Cerrar categorías">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div class="drawer-body">
+      <ul id="menu-list" class="menu-list"></ul>
+    </div>
+  </aside>
 
   <aside id="cart-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true">
     <div class="drawer-head">
