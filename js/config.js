@@ -18,10 +18,20 @@ window.TIENDA = {
   // Formas de recibir el pedido. El cliente elige una en el carrito.
   // "descuento" es el % que se resta del total si elige esa opción (0 = sin descuento).
   entregas: [
-    { nombre: "Te lo llevamos a tu casa", detalle: "Coordinamos la dirección y el horario por WhatsApp", icono: "home", descuento: 0 },
-    { nombre: "Retiro en el local", detalle: "Pasás a buscarlo y tenés 5% de descuento", icono: "storefront", descuento: 5 },
-    { nombre: "Punto de encuentro", detalle: "Nos encontramos en un lugar a convenir", icono: "pin_drop", descuento: 0 }
+    {
+      nombre: "Te lo llevamos a tu casa",
+      detalle: "Compra mínima $1.000 · Envío gratis según tu dirección",
+      icono: "home",
+      descuento: 0,
+      minimo: 1000,          // compra mínima para esta opción (0 = sin mínimo)
+      pideDireccion: true    // muestra el campo de dirección en el carrito
+    },
+    { nombre: "Retiro en el local", detalle: "Pasás a buscarlo y tenés 5% de descuento", icono: "storefront", descuento: 5, minimo: 0 },
+    { nombre: "Punto de encuentro", detalle: "Nos encontramos en un lugar a convenir", icono: "pin_drop", descuento: 0, minimo: 0 }
   ],
+
+  // Texto que se muestra cuando elige entrega a domicilio (el costo se confirma por WhatsApp).
+  textoEnvio: "Envío gratis según tu dirección. Te confirmamos por WhatsApp si tu zona lo incluye.",
 
   // Categorías del menú. "Todos" y "Ofertas" son especiales: no cambies su nombre.
   // El nombre de cada categoría debe coincidir EXACTO con el campo "categoria" de productos.js.

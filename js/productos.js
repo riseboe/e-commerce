@@ -31,4 +31,12 @@
 //   },
 
 window.PRODUCTOS = [
+    {    
+    id: "cerveza-lata-473",
+    nombre: "Cerveza Rubia Lata 473 ml",
+    marca: "Mi Marca",
+    categoria: "Cervezas",
+    alcohol: true,
+    precio: 120
+  },
 ];

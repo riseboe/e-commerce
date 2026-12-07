@@ -9,6 +9,8 @@
   const PREFIJO = CFG.claveGuardado || "tienda";
   const KEY_CARRITO = PREFIJO + ".carrito";
   const KEY_ENTREGA = PREFIJO + ".entrega";
+  const KEY_DIRECCION = PREFIJO + ".direccion";
+  const KEY_EDAD = PREFIJO + ".mayor18";
   const ENTREGAS = Array.isArray(CFG.entregas) && CFG.entregas.length
     ? CFG.entregas
     : [{ nombre: "A coordinar por WhatsApp", detalle: "", icono: "chat", descuento: 0 }];
@@ -101,8 +103,13 @@
   const estado = {
     categoria: "Todos",
     busqueda: "",
-    entrega: 0
+    entrega: 0,
+    direccion: ""
   };
+  {
+    const dir = almacen.leer(KEY_DIRECCION);
+    if (typeof dir === "string") estado.direccion = dir.slice(0, 160);
+  }
   const entregaGuardada = almacen.leer(KEY_ENTREGA);
   if (Number.isInteger(entregaGuardada) && entregaGuardada >= 0 && entregaGuardada < ENTREGAS.length) {
     estado.entrega = entregaGuardada;
@@ -141,7 +148,15 @@
     avisoCatalogo: $("#alcohol-notice"),
     avisoCarrito: $("#cart-alcohol-note"),
     pedidoLink: $("#checkout-link"),
-    soporteLink: $("#support-link")
+    soporteLink: $("#support-link"),
+    direccionWrap: $("#delivery-address-wrap"),
+    direccionInput: $("#delivery-address"),
+    envioTexto: $(".delivery-shipping"),
+    avisoEntrega: $("#delivery-warning"),
+    avisoEntregaTexto: $(".delivery-warning-text"),
+    flotante: $("#wa-float"),
+    edad: $("#age-gate"),
+    edadNo: $("#age-denied")
   };
 
   let ultimoFoco = null;
@@ -170,7 +185,10 @@
     const entrega = ENTREGAS[estado.entrega];
     const porcentaje = Math.max(0, Number(entrega.descuento) || 0);
     const descuento = Math.round((monto * porcentaje) / 100);
-    return { subtotal: monto, porcentaje, descuento, total: monto - descuento, entrega };
+    const minimo = Math.max(0, Number(entrega.minimo) || 0);
+    const falta = Math.max(0, minimo - monto);
+    const sinDireccion = !!entrega.pideDireccion && estado.direccion.trim() === "";
+    return { subtotal: monto, porcentaje, descuento, total: monto - descuento, entrega, minimo, falta, sinDireccion, puedeEnviar: falta === 0 && !sinDireccion };
   }
 
   function guardarCarrito() {
@@ -408,6 +426,7 @@
         : "") +
       "Total: " + formatoPrecio(r.total) +
       "\nForma de entrega: " + r.entrega.nombre +
+      (r.entrega.pideDireccion ? "\nDirección: " + estado.direccion.trim() : "") +
       (hayAlcoholEnCarrito() ? "\nEl pedido incluye bebidas alcohólicas (entrega solo a mayores de 18 años)." : "")
     );
   }
@@ -460,7 +479,24 @@
     el.panelDescuento.textContent = "-" + formatoPrecio(r.descuento);
     el.panelTotal.textContent = formatoPrecio(r.total);
     dibujarEntrega();
-    el.pedidoLink.href = vacio ? enlaceWhatsApp("") : enlaceWhatsApp(mensajePedido());
+
+    // Dirección (solo a domicilio) y avisos de compra mínima
+    el.direccionWrap.hidden = !r.entrega.pideDireccion;
+    el.envioTexto.textContent = CFG.textoEnvio || "";
+    el.envioTexto.hidden = !CFG.textoEnvio;
+    let aviso = "";
+    if (r.falta > 0) {
+      aviso = "Para entrega a domicilio la compra mínima es " + formatoPrecio(r.minimo) + ". Te faltan " + formatoPrecio(r.falta) +
+        ". También podés retirarlo o elegir un punto de encuentro.";
+    } else if (r.sinDireccion) {
+      aviso = "Escribí tu dirección para poder enviar el pedido.";
+    }
+    el.avisoEntrega.hidden = aviso === "";
+    el.avisoEntregaTexto.textContent = aviso;
+    const bloqueado = !vacio && !r.puedeEnviar;
+    el.pedidoLink.classList.toggle("is-disabled", bloqueado);
+    el.pedidoLink.setAttribute("aria-disabled", bloqueado ? "true" : "false");
+    el.pedidoLink.href = vacio || bloqueado ? enlaceWhatsApp("") : enlaceWhatsApp(mensajePedido());
   }
 
   // Paneles laterales (carrito a la derecha, categorías a la izquierda) comparten el fondo oscuro
@@ -571,6 +607,12 @@
       case "vaciar":
         vaciarCarrito();
         break;
+      case "edad-si":
+        confirmarEdad();
+        break;
+      case "edad-no":
+        el.edadNo.hidden = false;
+        break;
       case "entrega":
         elegirEntrega(Number(boton.dataset.indice));
         break;
@@ -587,6 +629,42 @@
       cerrarPanel();
     }
   });
+
+  // El enlace del pedido no hace nada hasta cumplir el mínimo y la dirección
+  el.pedidoLink.addEventListener("click", (evento) => {
+    if (el.pedidoLink.getAttribute("aria-disabled") === "true") evento.preventDefault();
+  });
+
+  el.direccionInput.addEventListener("input", () => {
+    estado.direccion = el.direccionInput.value.slice(0, 160);
+    almacen.guardar(KEY_DIRECCION, estado.direccion);
+    dibujarPanel();
+  });
+
+  // ---------- Verificación de edad ----------
+  const zonasBloqueables = () => Array.from(document.querySelectorAll(".site-header, main, .site-footer, #wa-float"));
+
+  function bloquearPagina(bloquear) {
+    zonasBloqueables().forEach((nodo) => {
+      if (bloquear) nodo.setAttribute("inert", "");
+      else nodo.removeAttribute("inert");
+    });
+    document.body.classList.toggle("no-scroll", bloquear);
+  }
+
+  function confirmarEdad() {
+    almacen.guardar(KEY_EDAD, true);
+    el.edad.hidden = true;
+    bloquearPagina(false);
+  }
+
+  function pedirEdad() {
+    if (almacen.leer(KEY_EDAD) === true) return;
+    el.edad.hidden = false;
+    bloquearPagina(true);
+    const primero = $("[data-action='edad-si']", el.edad);
+    if (primero) primero.focus();
+  }
 
   // Imagen que no carga → imagen genérica
   document.addEventListener(
@@ -621,7 +699,9 @@
   document.querySelectorAll(".alcohol-text").forEach((nodo) => {
     nodo.textContent = CFG.avisoAlcohol || "Venta de bebidas alcohólicas solo a mayores de 18 años.";
   });
-  el.soporteLink.href =enlaceWhatsApp("¡Hola! Necesito ayuda con mi pedido.");
+  el.soporteLink.href = enlaceWhatsApp("¡Hola! Necesito ayuda con mi pedido.");
+  el.flotante.href = enlaceWhatsApp("¡Hola! Tengo una consulta.");
+  el.direccionInput.value = estado.direccion;
   el.panel.setAttribute("inert", "");
   el.menu.setAttribute("inert", "");
   dibujarCategorias();
@@ -630,4 +710,5 @@
   dibujarCatalogo();
   actualizarResumen();
   dibujarPanel();
+  pedirEdad();
 })();

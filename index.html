@@ -221,6 +221,15 @@
         <p id="delivery-title" class="drawer-row-label">¿Cómo lo recibís?</p>
         <div id="delivery-options" class="delivery-options" role="radiogroup" aria-labelledby="delivery-title"></div>
       </div>
+      <div id="delivery-address-wrap" class="delivery-address" hidden>
+        <label for="delivery-address" class="drawer-row-label">Tu dirección</label>
+        <input id="delivery-address" class="field-input" type="text" autocomplete="street-address" maxlength="160" placeholder="Calle, número, apto y barrio">
+        <p class="delivery-shipping"></p>
+      </div>
+      <p id="delivery-warning" class="notice notice--compact notice--warn" role="status" hidden>
+        <span class="material-symbols-outlined" aria-hidden="true">info</span>
+        <span class="delivery-warning-text"></span>
+      </p>
       <div class="drawer-row">
         <span class="drawer-row-label">Subtotal</span>
         <span id="cart-drawer-subtotal" class="drawer-row-value tabular-nums"></span>
@@ -240,6 +249,26 @@
       <button type="button" class="link-btn link-btn--center" data-action="vaciar">Vaciar carrito</button>
     </div>
   </aside>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a id="wa-float" class="wa-float" href="https://wa.me/" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+    <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+    <span class="wa-float-text">WhatsApp</span>
+  </a>
+
+  <!-- Verificación de edad -->
+  <div id="age-gate" class="age-gate" role="dialog" aria-modal="true" aria-labelledby="age-title" aria-describedby="age-text" hidden>
+    <div class="age-card">
+      <span class="material-symbols-outlined age-icon" aria-hidden="true">celebration</span>
+      <h2 id="age-title" class="age-title">¿Sos mayor de 18 años?</h2>
+      <p id="age-text" class="age-text">Vendemos bebidas alcohólicas. Para ingresar tenés que ser mayor de edad.</p>
+      <div class="age-actions">
+        <button type="button" class="btn-checkout age-btn" data-action="edad-si">Sí, soy mayor de 18</button>
+        <button type="button" class="age-no" data-action="edad-no">No, soy menor</button>
+      </div>
+      <p id="age-denied" class="age-denied" role="alert" hidden>Lo sentimos, este sitio es solo para mayores de 18 años.</p>
+    </div>
+  </div>
 
   <!-- Orden importante: primero los datos, después la lógica -->
   <script src="js/config.js" defer></script>
