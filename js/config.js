@@ -1,8 +1,8 @@
-// MercadoFresco — Configuración general de la tienda
+// Festejos de mi tienda — Configuración general de la tienda
 // Editá este archivo para cambiar WhatsApp, zonas de entrega y categorías.
 
 window.TIENDA = {
-  nombre: "MercadoFresco",
+  nombre: "Festejos de mi tienda",
 
   // Número de WhatsApp que recibe los pedidos.
   // Formato: código de país + número, sin "+", espacios ni guiones.
@@ -41,5 +41,5 @@ window.TIENDA = {
   ],
 
   // Prefijo para guardar el carrito en el navegador. No hace falta tocarlo.
-  claveGuardado: "mercadofresco"
+  claveGuardado: "festejos"
 };

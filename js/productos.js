@@ -1,4 +1,4 @@
-// MercadoFresco — Catálogo de productos
+// Festejos de mi tienda — Catálogo de productos
 // Para agregar un producto, copiá un bloque { ... } y cambiá los datos. Es el único archivo que necesitás editar.
 // Separá cada producto con una coma. El catálogo está vacío: cargá tus productos dentro de los corchetes [ ].
 //

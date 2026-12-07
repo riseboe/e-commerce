@@ -1,4 +1,4 @@
-// MercadoFresco — Lógica de la tienda (catálogo, filtros, carrito y pedido por WhatsApp)
+// Festejos de mi tienda — Lógica de la tienda (catálogo, filtros, carrito y pedido por WhatsApp)
 // Los datos viven en js/config.js y js/productos.js. Este archivo no necesita editarse para agregar productos.
 
 (() => {
