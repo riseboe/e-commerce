@@ -352,9 +352,14 @@
 
     el.vacio.hidden = items.length > 0;
     if (items.length === 0) {
-      el.vacioTexto.textContent = consulta
-        ? "No encontramos productos para “" + consulta + "”. Probá con otra palabra."
-        : "Todavía no hay productos en esta categoría. ¡Pronto sumamos más!";
+      const sinCatalogo = PRODUCTOS.length === 0;
+      el.vacioTexto.textContent = sinCatalogo
+        ? "Estamos cargando el catálogo. ¡Muy pronto vas a ver todos los productos!"
+        : consulta
+          ? "No encontramos productos para “" + consulta + "”. Probá con otra palabra."
+          : "Todavía no hay productos en esta categoría. ¡Pronto sumamos más!";
+      const verTodos = $("[data-action='categoria']", el.vacio);
+      if (verTodos) verTodos.hidden = sinCatalogo;
     }
 
     const combos = PRODUCTOS.filter((p) => p.combo);

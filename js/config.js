@@ -29,13 +29,15 @@ window.TIENDA = {
   categorias: [
     { nombre: "Todos", icono: "storefront" },
     { nombre: "Ofertas", icono: "local_offer" },
-    { nombre: "Almacén", icono: "kitchen" },
-    { nombre: "Bebidas", icono: "local_drink" },
-    { nombre: "Bebidas Alcohólicas", icono: "wine_bar" },
-    { nombre: "Lácteos y Frescos", icono: "egg_alt" },
-    { nombre: "Frutas y Verduras", icono: "nutrition" },
-    { nombre: "Panadería", icono: "bakery_dining" },
-    { nombre: "Congelados", icono: "ac_unit" }
+    { nombre: "Cervezas", icono: "sports_bar" },
+    { nombre: "Vinos", icono: "wine_bar" },
+    { nombre: "Espumantes y Champagne", icono: "celebration" },
+    { nombre: "Whiskys", icono: "local_bar" },
+    { nombre: "Rones", icono: "liquor" },
+    { nombre: "Fernet y Aperitivos", icono: "nightlife" },
+    { nombre: "Otros Destilados y Licores", icono: "liquor" },
+    { nombre: "Gaseosas", icono: "local_drink" },
+    { nombre: "Energizantes", icono: "bolt" }
   ],
 
   // Prefijo para guardar el carrito en el navegador. No hace falta tocarlo.
