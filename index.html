@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Festejos de mi tienda — Fernet, whisky, cervezas, vinos y espumantes para tus festejos. Pedí online y recibilo en tu zona.">
+  <meta name="description" content="Festejos de mi tienda — Fernet, whisky, cervezas, vinos y espumantes para tus festejos. Pedí online y recibilo en tu casa o retiralo con 5% de descuento.">
   <title>Festejos — Bebidas para brindar</title>
   <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400..900&family=Radio+Canada+Big:wght@400..700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
@@ -38,20 +38,8 @@
           </form>
         </div>
 
-        <!-- Zona de entrega y Carrito -->
+        <!-- Carrito -->
         <div class="header-actions">
-          <div class="zone-wrap">
-            <button id="delivery-zone-btn" class="delivery-btn" type="button" data-action="menu-zona" aria-haspopup="listbox" aria-expanded="false" aria-controls="zone-menu">
-              <span class="material-symbols-outlined icon-pin" aria-hidden="true">location_on</span>
-              <span class="delivery-info">
-                <span class="delivery-label">Zona de entrega</span>
-                <span id="delivery-zone-label" class="delivery-value"></span>
-              </span>
-              <span class="material-symbols-outlined delivery-chevron" aria-hidden="true">expand_more</span>
-            </button>
-            <div id="zone-menu" class="zone-menu" role="listbox" aria-label="Elegí tu zona y franja de entrega" hidden></div>
-          </div>
-
           <button id="cart-btn" class="cart-btn" type="button" data-action="abrir-carrito" aria-label="Abrir carrito">
             <span class="material-symbols-outlined" aria-hidden="true">shopping_cart</span>
             <span id="cart-count" class="cart-badge tabular-nums">0</span>
@@ -86,7 +74,7 @@
           </div>
           <h1 class="hero-title">Brindá esta Navidad</h1>
           <p class="hero-subtitle">
-            Fernet, whisky, Coronas y todo lo que necesitás para tus fiestas. Armá tu pedido y recibilo en tu zona.
+            Fernet, whisky, Coronas y todo lo que necesitás para tus fiestas. Armá tu pedido y recibilo en tu casa, retiralo o coordinemos un punto de encuentro.
           </p>
           <a href="#catalogo" class="hero-cta" data-action="ir-categoria" data-categoria="Todos">
             <span>Ver bebidas</span>
@@ -143,9 +131,14 @@
         <div class="footer-col">
           <div class="footer-heading">
             <span class="material-symbols-outlined" aria-hidden="true">local_shipping</span>
-            <h3>Entrega a tu zona</h3>
+            <h3>Entrega o retiro</h3>
           </div>
-          <p class="footer-text">Elegí tu zona y tu franja de entrega al armar el pedido, y te lo llevamos.</p>
+          <p class="footer-text">Podés elegir cómo recibirlo:</p>
+          <ul class="footer-list">
+            <li>Te lo dejamos en tu casa.</li>
+            <li>Pasás a buscarlo y tenés <strong>5% de descuento</strong>.</li>
+            <li>Nos encontramos en un punto de encuentro.</li>
+          </ul>
         </div>
 
         <div class="footer-col">
@@ -170,6 +163,7 @@
             <h3>¿Te ayudamos a elegir?</h3>
           </div>
           <p class="footer-text">Escribinos por WhatsApp y te recomendamos la bebida ideal para tu festejo.</p>
+          <p class="footer-text"><strong>¿No encontraste algún producto?</strong> Contactanos y te lo buscamos al mejor precio.</p>
           <a id="support-link" href="https://wa.me/" class="whatsapp-btn" target="_blank" rel="noopener">
             <span class="material-symbols-outlined" aria-hidden="true">chat</span>
             <span>Escribinos por WhatsApp</span>
@@ -223,9 +217,17 @@
         <span class="material-symbols-outlined" aria-hidden="true">info</span>
         <span class="alcohol-text"></span>
       </p>
+      <div class="delivery-choice">
+        <p id="delivery-title" class="drawer-row-label">¿Cómo lo recibís?</p>
+        <div id="delivery-options" class="delivery-options" role="radiogroup" aria-labelledby="delivery-title"></div>
+      </div>
       <div class="drawer-row">
-        <span class="drawer-row-label">Entrega</span>
-        <span id="cart-drawer-zone" class="drawer-row-value"></span>
+        <span class="drawer-row-label">Subtotal</span>
+        <span id="cart-drawer-subtotal" class="drawer-row-value tabular-nums"></span>
+      </div>
+      <div id="cart-discount-row" class="drawer-row drawer-row--discount" hidden>
+        <span id="cart-discount-label" class="drawer-row-label"></span>
+        <span id="cart-drawer-discount" class="drawer-row-value tabular-nums"></span>
       </div>
       <div class="drawer-row drawer-row--total">
         <span>Total</span>

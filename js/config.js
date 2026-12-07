@@ -1,5 +1,5 @@
 // Festejos de mi tienda — Configuración general de la tienda
-// Editá este archivo para cambiar WhatsApp, zonas de entrega y categorías.
+// Editá este archivo para cambiar WhatsApp, formas de entrega y categorías.
 
 window.TIENDA = {
   nombre: "Festejos de mi tienda",
@@ -15,12 +15,12 @@ window.TIENDA = {
   // Aviso que se muestra junto a los productos con alcohol: true (catálogo y carrito).
   avisoAlcohol: "Venta de bebidas alcohólicas solo a mayores de 18 años. Se puede pedir documento al momento de la entrega.",
 
-  // Zonas y franjas de entrega que puede elegir el cliente.
-  zonas: [
-    "Pocitos · Hoy 16–18 h",
-    "La Blanqueada · Hoy 18–20 h",
-    "Cordón · Mañana 09–11 h",
-    "Parque Rodó · Mañana 11–13 h"
+  // Formas de recibir el pedido. El cliente elige una en el carrito.
+  // "descuento" es el % que se resta del total si elige esa opción (0 = sin descuento).
+  entregas: [
+    { nombre: "Te lo llevamos a tu casa", detalle: "Coordinamos la dirección y el horario por WhatsApp", icono: "home", descuento: 0 },
+    { nombre: "Retiro en el local", detalle: "Pasás a buscarlo y tenés 5% de descuento", icono: "storefront", descuento: 5 },
+    { nombre: "Punto de encuentro", detalle: "Nos encontramos en un lugar a convenir", icono: "pin_drop", descuento: 0 }
   ],
 
   // Categorías del menú. "Todos" y "Ofertas" son especiales: no cambies su nombre.

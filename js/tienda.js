@@ -8,8 +8,10 @@
   const PRODUCTOS = Array.isArray(window.PRODUCTOS) ? window.PRODUCTOS : [];
   const PREFIJO = CFG.claveGuardado || "tienda";
   const KEY_CARRITO = PREFIJO + ".carrito";
-  const KEY_ZONA = PREFIJO + ".zona";
-  const ZONAS = Array.isArray(CFG.zonas) && CFG.zonas.length ? CFG.zonas : ["Montevideo"];
+  const KEY_ENTREGA = PREFIJO + ".entrega";
+  const ENTREGAS = Array.isArray(CFG.entregas) && CFG.entregas.length
+    ? CFG.entregas
+    : [{ nombre: "A coordinar por WhatsApp", detalle: "", icono: "chat", descuento: 0 }];
   const CATEGORIAS = Array.isArray(CFG.categorias) && CFG.categorias.length
     ? CFG.categorias
     : [{ nombre: "Todos", icono: "storefront" }];
@@ -99,11 +101,11 @@
   const estado = {
     categoria: "Todos",
     busqueda: "",
-    zona: 0
+    entrega: 0
   };
-  const zonaGuardada = almacen.leer(KEY_ZONA);
-  if (Number.isInteger(zonaGuardada) && zonaGuardada >= 0 && zonaGuardada < ZONAS.length) {
-    estado.zona = zonaGuardada;
+  const entregaGuardada = almacen.leer(KEY_ENTREGA);
+  if (Number.isInteger(entregaGuardada) && entregaGuardada >= 0 && entregaGuardada < ENTREGAS.length) {
+    estado.entrega = entregaGuardada;
   }
 
   // ---------- Referencias al DOM ----------
@@ -122,9 +124,6 @@
     vacioTexto: $("#empty-text"),
     buscarForm: $("#search-form"),
     buscarInput: $("#search-input"),
-    zonaBtn: $("#delivery-zone-btn"),
-    zonaEtiqueta: $("#delivery-zone-label"),
-    zonaMenu: $("#zone-menu"),
     carritoBtn: $("#cart-btn"),
     carritoCantidad: $("#cart-count"),
     carritoTotal: $("#cart-total"),
@@ -134,7 +133,11 @@
     panelVacio: $("#cart-empty"),
     panelPie: $("#cart-foot"),
     panelTotal: $("#cart-drawer-total"),
-    panelZona: $("#cart-drawer-zone"),
+    entregaOpciones: $("#delivery-options"),
+    panelSubtotal: $("#cart-drawer-subtotal"),
+    filaDescuento: $("#cart-discount-row"),
+    etiquetaDescuento: $("#cart-discount-label"),
+    panelDescuento: $("#cart-drawer-discount"),
     avisoCatalogo: $("#alcohol-notice"),
     avisoCarrito: $("#cart-alcohol-note"),
     pedidoLink: $("#checkout-link"),
@@ -159,6 +162,15 @@
       }
     });
     return { unidades, monto };
+  }
+
+  // Descuento según la forma de entrega elegida (ej: 5% si retira en el local)
+  function resumenPedido() {
+    const { monto } = totales();
+    const entrega = ENTREGAS[estado.entrega];
+    const porcentaje = Math.max(0, Number(entrega.descuento) || 0);
+    const descuento = Math.round((monto * porcentaje) / 100);
+    return { subtotal: monto, porcentaje, descuento, total: monto - descuento, entrega };
   }
 
   function guardarCarrito() {
@@ -382,6 +394,7 @@
 
   // ---------- Panel del carrito ----------
   function mensajePedido() {
+    const r = resumenPedido();
     const lineas = [];
     carrito.forEach((cant, id) => {
       const p = porId.get(id);
@@ -390,8 +403,11 @@
     return (
       "¡Hola! Quiero hacer este pedido en " + (CFG.nombre || "la tienda") + ":\n\n" +
       lineas.join("\n") +
-      "\n\nTotal: " + formatoPrecio(totales().monto) +
-      "\nZona de entrega: " + ZONAS[estado.zona] +
+      "\n\n" + (r.descuento > 0
+        ? "Subtotal: " + formatoPrecio(r.subtotal) + "\nDescuento " + r.porcentaje + "% (" + r.entrega.nombre + "): -" + formatoPrecio(r.descuento) + "\n"
+        : "") +
+      "Total: " + formatoPrecio(r.total) +
+      "\nForma de entrega: " + r.entrega.nombre +
       (hayAlcoholEnCarrito() ? "\nEl pedido incluye bebidas alcohólicas (entrega solo a mayores de 18 años)." : "")
     );
   }
@@ -437,8 +453,13 @@
       .join("");
 
     el.avisoCarrito.hidden = !hayAlcoholEnCarrito();
-    el.panelTotal.textContent = formatoPrecio(totales().monto);
-    el.panelZona.textContent = ZONAS[estado.zona];
+    const r = resumenPedido();
+    el.panelSubtotal.textContent = formatoPrecio(r.subtotal);
+    el.filaDescuento.hidden = r.descuento <= 0;
+    el.etiquetaDescuento.textContent = "Descuento " + r.porcentaje + "% por " + r.entrega.nombre.toLowerCase();
+    el.panelDescuento.textContent = "-" + formatoPrecio(r.descuento);
+    el.panelTotal.textContent = formatoPrecio(r.total);
+    dibujarEntrega();
     el.pedidoLink.href = vacio ? enlaceWhatsApp("") : enlaceWhatsApp(mensajePedido());
   }
 
@@ -450,7 +471,6 @@
     capa.setAttribute("aria-hidden", "false");
     el.fondo.classList.add("is-open");
     document.body.classList.add("no-scroll");
-    cerrarMenuZona();
     const cerrar = $(".icon-btn", capa);
     if (cerrar) cerrar.focus();
   }
@@ -480,33 +500,27 @@
     cerrarCapas();
   }
 
-  // ---------- Zona de entrega ----------
-  function dibujarMenuZona() {
-    el.zonaMenu.innerHTML = ZONAS.map(
-      (z, i) =>
-        '<button type="button" class="zone-option" role="option" data-action="zona" data-indice="' + i + '" aria-selected="' +
-        (i === estado.zona ? "true" : "false") + '">' + esc(z) + "</button>"
-    ).join("");
-    el.zonaEtiqueta.textContent = ZONAS[estado.zona];
+  // ---------- Forma de entrega ----------
+  function dibujarEntrega() {
+    el.entregaOpciones.innerHTML = ENTREGAS.map((e, i) => {
+      const activa = i === estado.entrega;
+      const etiqueta = Number(e.descuento) > 0 ? '<span class="delivery-tag">-' + esc(e.descuento) + "%</span>" : "";
+      return (
+        '<button type="button" class="delivery-option' + (activa ? " is-active" : "") + '" role="radio" aria-checked="' +
+        (activa ? "true" : "false") + '" data-action="entrega" data-indice="' + i + '">' +
+        '<span class="material-symbols-outlined" aria-hidden="true">' + esc(e.icono || "local_shipping") + "</span>" +
+        '<span class="delivery-option-text"><span class="delivery-option-name">' + esc(e.nombre) + "</span>" +
+        (e.detalle ? '<span class="delivery-option-detail">' + esc(e.detalle) + "</span>" : "") + "</span>" +
+        etiqueta + "</button>"
+      );
+    }).join("");
   }
 
-  function abrirMenuZona() {
-    el.zonaMenu.hidden = false;
-    el.zonaBtn.setAttribute("aria-expanded", "true");
-  }
-
-  function cerrarMenuZona() {
-    el.zonaMenu.hidden = true;
-    el.zonaBtn.setAttribute("aria-expanded", "false");
-  }
-
-  function elegirZona(indice) {
-    if (!Number.isInteger(indice) || indice < 0 || indice >= ZONAS.length) return;
-    estado.zona = indice;
-    almacen.guardar(KEY_ZONA, indice);
-    dibujarMenuZona();
+  function elegirEntrega(indice) {
+    if (!Number.isInteger(indice) || indice < 0 || indice >= ENTREGAS.length) return;
+    estado.entrega = indice;
+    almacen.guardar(KEY_ENTREGA, indice);
     dibujarPanel();
-    cerrarMenuZona();
   }
 
   // ---------- Eventos ----------
@@ -514,8 +528,6 @@
     const boton = evento.target.closest("[data-action]");
 
     if (!boton) {
-      // Clic fuera del menú de zona lo cierra
-      if (!evento.target.closest(".zone-wrap")) cerrarMenuZona();
       return;
     }
 
@@ -559,12 +571,8 @@
       case "vaciar":
         vaciarCarrito();
         break;
-      case "menu-zona":
-        if (el.zonaMenu.hidden) abrirMenuZona();
-        else cerrarMenuZona();
-        break;
-      case "zona":
-        elegirZona(Number(boton.dataset.indice));
+      case "entrega":
+        elegirEntrega(Number(boton.dataset.indice));
         break;
       case "seguir":
         cerrarPanel();
@@ -577,7 +585,6 @@
   document.addEventListener("keydown", (evento) => {
     if (evento.key === "Escape") {
       cerrarPanel();
-      cerrarMenuZona();
     }
   });
 
@@ -619,10 +626,8 @@
   el.menu.setAttribute("inert", "");
   dibujarCategorias();
   dibujarMenu();
-  dibujarMenuZona();
   dibujarCombos();
   dibujarCatalogo();
   actualizarResumen();
   dibujarPanel();
-  cerrarMenuZona();
 })();
