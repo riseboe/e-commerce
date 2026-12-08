@@ -581,6 +581,15 @@ body.no-scroll {
   padding-top: 4px;
 }
 
+.price-text.price-text--pending {
+  font-family: var(--font-body, inherit);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: 0;
+  color: var(--color-muted);
+}
+
 .price-text {
   margin: 0;
   font-family: var(--font-display);
