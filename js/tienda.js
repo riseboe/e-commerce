@@ -322,7 +322,7 @@
     return (
       '<article class="product-card" data-id="' + esc(p.id) + '">' +
       '<div class="card-meta-row"><span class="brand-label">' + esc(p.marca) + "</span>" + htmlSello(p) + "</div>" +
-      '<div class="product-img-box"><img src="' + esc(imagenDe(p)) + '" alt="' + esc(p.nombre) + '" loading="lazy"></div>' +
+      '<div class="product-img-box"><img' + (p.imagen ? "" : ' class="img-respaldo"') + ' src="' + esc(imagenDe(p)) + '" alt="' + esc(p.nombre) + '" loading="lazy"></div>' +
       '<div class="product-info"><h3 class="product-title">' + esc(p.nombre) + "</h3>" + htmlPrecio(p) + "</div>" +
       '<div class="product-footer"><div class="card-control" data-ancho="1">' + htmlControl(p, true) + "</div></div>" +
       "</article>"
@@ -702,6 +702,7 @@
       const img = evento.target;
       if (img && img.tagName === "IMG" && !img.dataset.respaldo) {
         img.dataset.respaldo = "1";
+        img.classList.add("img-respaldo");
         img.src = IMG_RESPALDO;
       }
     },
