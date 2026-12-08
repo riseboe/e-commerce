@@ -5,7 +5,10 @@
   "use strict";
 
   const CFG = window.TIENDA || {};
-  const PRODUCTOS = Array.isArray(window.PRODUCTOS) ? window.PRODUCTOS : [];
+  // Si "mostrarSinPrecio" es false en config.js, los productos sin precio no aparecen en la tienda.
+  const PRODUCTOS = (Array.isArray(window.PRODUCTOS) ? window.PRODUCTOS : []).filter(
+    (p) => CFG.mostrarSinPrecio !== false || tienePrecio(p)
+  );
   const PREFIJO = CFG.claveGuardado || "tienda";
   const KEY_CARRITO = PREFIJO + ".carrito";
   const KEY_ENTREGA = PREFIJO + ".entrega";
@@ -196,9 +199,15 @@
     almacen.guardar(KEY_CARRITO, Array.from(carrito.entries()));
   }
 
+  // Un producto sin precio cargado se muestra como "Precio a confirmar" y todavía no se puede pedir.
+  function tienePrecio(p) {
+    return Number.isFinite(p.precio) && p.precio > 0;
+  }
+
   function cambiarCantidad(id, delta) {
     const p = porId.get(id);
     if (!p || p.disponible === false) return;
+    if (delta > 0 && !tienePrecio(p)) return;
     const siguiente = Math.max(0, Math.min(MAX_CANTIDAD, cantidadDe(id) + delta));
     if (siguiente === 0) carrito.delete(id);
     else carrito.set(id, siguiente);
@@ -238,6 +247,9 @@
   // ---------- Controles de cada tarjeta (Agregar / + / −) ----------
   function htmlControl(p, ancho) {
     const clasesAncho = ancho ? " btn-add--full" : "";
+    if (!tienePrecio(p)) {
+      return '<button type="button" class="btn-add' + clasesAncho + '" disabled>Próximamente</button>';
+    }
     if (p.disponible === false) {
       return '<button type="button" class="btn-add' + clasesAncho + '" disabled>Sin stock</button>';
     }
@@ -274,6 +286,9 @@
 
   // ---------- Tarjetas ----------
   function htmlPrecio(p) {
+    if (!tienePrecio(p)) {
+      return '<div class="price-row"><p class="price-text price-text--pending">Precio a confirmar</p></div>';
+    }
     const anterior =
       p.precioAnterior && p.precioAnterior > p.precio
         ? '<span class="price-old tabular-nums">' + formatoPrecio(p.precioAnterior) + "</span>"

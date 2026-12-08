@@ -15,6 +15,10 @@ window.TIENDA = {
   // Aviso que se muestra junto a los productos con alcohol: true (catálogo y carrito).
   avisoAlcohol: "Venta de bebidas alcohólicas solo a mayores de 18 años. Se puede pedir documento al momento de la entrega.",
 
+  // true: los productos sin precio se ven como "Precio a confirmar" (sin poder pedirse).
+  // false: los productos sin precio no se muestran. Conviene dejarlo en false al publicar.
+  mostrarSinPrecio: true,
+
   // Día fijo de entrega y retiro. numero: 0 = domingo, 1 = lunes ... 6 = sábado.
   // Si un cliente pide ese mismo día, se entrega ese mismo día.
   diaEntrega: { numero: 1, nombre: "lunes" },
