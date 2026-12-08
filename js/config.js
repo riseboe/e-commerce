@@ -16,17 +16,18 @@ window.TIENDA = {
   avisoAlcohol: "Venta de bebidas alcohólicas solo a mayores de 18 años. Se puede pedir documento al momento de la entrega.",
 
   // Formas de recibir el pedido. El cliente elige una en el carrito.
-  // "descuento" es el % que se resta del total si elige esa opción (0 = sin descuento).
+  // Opcionales por opción: "descuento" (% que se resta del total) y "minimo" (compra mínima en pesos).
+  // Con 0 o sin el campo, no se aplican.
   entregas: [
     {
       nombre: "Te lo llevamos a tu casa",
-      detalle: "Compra mínima $1.000 · Envío gratis según tu dirección",
+      detalle: "Envío gratis según tu dirección",
       icono: "home",
       descuento: 0,
-      minimo: 1000,          // compra mínima para esta opción (0 = sin mínimo)
+      minimo: 0,
       pideDireccion: true    // muestra el campo de dirección en el carrito
     },
-    { nombre: "Retiro en el local", detalle: "Pasás a buscarlo y tenés 5% de descuento", icono: "storefront", descuento: 5, minimo: 0 },
+    { nombre: "Retiro en el local", detalle: "Pasás a buscarlo por el local", icono: "storefront", descuento: 0, minimo: 0 },
     { nombre: "Punto de encuentro", detalle: "Nos encontramos en un lugar a convenir", icono: "pin_drop", descuento: 0, minimo: 0 }
   ],
 
