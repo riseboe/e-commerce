@@ -15,20 +15,24 @@ window.TIENDA = {
   // Aviso que se muestra junto a los productos con alcohol: true (catálogo y carrito).
   avisoAlcohol: "Venta de bebidas alcohólicas solo a mayores de 18 años. Se puede pedir documento al momento de la entrega.",
 
+  // Día fijo de entrega y retiro. numero: 0 = domingo, 1 = lunes ... 6 = sábado.
+  // Si un cliente pide ese mismo día, se entrega ese mismo día.
+  diaEntrega: { numero: 1, nombre: "lunes" },
+
   // Formas de recibir el pedido. El cliente elige una en el carrito.
   // Opcionales por opción: "descuento" (% que se resta del total) y "minimo" (compra mínima en pesos).
   // Con 0 o sin el campo, no se aplican.
   entregas: [
     {
       nombre: "Te lo llevamos a tu casa",
-      detalle: "Envío gratis según tu dirección",
+      detalle: "Los lunes · Envío gratis según tu dirección",
       icono: "home",
       descuento: 0,
       minimo: 0,
       pideDireccion: true    // muestra el campo de dirección en el carrito
     },
-    { nombre: "Retiro en el local", detalle: "Pasás a buscarlo por el local", icono: "storefront", descuento: 0, minimo: 0 },
-    { nombre: "Punto de encuentro", detalle: "Nos encontramos en un lugar a convenir", icono: "pin_drop", descuento: 0, minimo: 0 }
+    { nombre: "Retiro en el local", detalle: "Lo retirás en el local los lunes", icono: "storefront", descuento: 0, minimo: 0 },
+    { nombre: "Punto de encuentro", detalle: "Los lunes, en un lugar a convenir", icono: "pin_drop", descuento: 0, minimo: 0 }
   ],
 
   // Texto que se muestra cuando elige entrega a domicilio (el costo se confirma por WhatsApp).

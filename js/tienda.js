@@ -147,6 +147,7 @@
     panelDescuento: $("#cart-drawer-discount"),
     avisoCatalogo: $("#alcohol-notice"),
     avisoCarrito: $("#cart-alcohol-note"),
+    avisoDia: $(".day-text"),
     pedidoLink: $("#checkout-link"),
     soporteLink: $("#support-link"),
     direccionWrap: $("#delivery-address-wrap"),
@@ -369,7 +370,7 @@
     const consulta = estado.busqueda.trim();
     const items = productosVisibles();
 
-    let titulo = "Esenciales de la Semana";
+    let titulo = "Nuestras bebidas";
     if (consulta) titulo = "Resultados para “" + consulta + "”";
     else if (estado.categoria === "Ofertas") titulo = "Ofertas";
     else if (estado.categoria !== "Todos") titulo = estado.categoria;
@@ -411,6 +412,17 @@
   }
 
   // ---------- Panel del carrito ----------
+  // Próximo día de entrega (ej: el próximo lunes). Si hoy es ese día, la entrega es hoy mismo.
+  function proximoDiaEntrega() {
+    const cfg = CFG.diaEntrega || { numero: 1, nombre: "lunes" };
+    const hoy = new Date();
+    const dias = (cfg.numero - hoy.getDay() + 7) % 7;
+    const fecha = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + dias);
+    const dd = String(fecha.getDate()).padStart(2, "0");
+    const mm = String(fecha.getMonth() + 1).padStart(2, "0");
+    return { nombre: cfg.nombre, texto: cfg.nombre + " " + dd + "/" + mm };
+  }
+
   function mensajePedido() {
     const r = resumenPedido();
     const lineas = [];
@@ -426,6 +438,7 @@
         : "") +
       "Total: " + formatoPrecio(r.total) +
       "\nForma de entrega: " + r.entrega.nombre +
+      "\nPara el día: " + proximoDiaEntrega().texto +
       (r.entrega.pideDireccion ? "\nDirección: " + estado.direccion.trim() : "") +
       (hayAlcoholEnCarrito() ? "\nEl pedido incluye bebidas alcohólicas (entrega solo a mayores de 18 años)." : "")
     );
@@ -472,6 +485,7 @@
       .join("");
 
     el.avisoCarrito.hidden = !hayAlcoholEnCarrito();
+    el.avisoDia.textContent = "Entregas y retiros solo los " + proximoDiaEntrega().nombre + (/s$/.test(proximoDiaEntrega().nombre) ? "" : "s") + ". Tu pedido estará listo para el " + proximoDiaEntrega().texto + ".";
     const r = resumenPedido();
     el.panelSubtotal.textContent = formatoPrecio(r.subtotal);
     el.filaDescuento.hidden = r.descuento <= 0;

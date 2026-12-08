@@ -889,6 +889,18 @@ body.no-scroll {
   line-height: 16px;
 }
 
+.notice--festive {
+  margin-bottom: 16px;
+  background-color: #FFF1D6;
+  color: #6B3D00;
+  font-size: 14px;
+}
+
+.notice--day {
+  background-color: var(--color-fresh-emerald-soft);
+  color: var(--color-on-fresh-emerald-soft);
+}
+
 /* Forma de entrega (carrito) */
 .delivery-choice {
   display: flex;

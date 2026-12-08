@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Festejos de mi tienda — Fernet, whisky, cervezas, vinos y espumantes para tus festejos. Licorería y bebidas. Pedí online y recibilo en tu casa o retiralo en el local.">
+  <meta name="description" content="Festejos de mi tienda — Fernet, whisky, cervezas, vinos y espumantes para tus festejos. Licorería y bebidas. Armá tu pedido online y estará listo para el lunes, en tu casa o para retirar.">
   <title>Festejos — Licorería y bebidas</title>
   <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400..900&family=Radio+Canada+Big:wght@400..700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
@@ -72,18 +72,108 @@
             <span class="material-symbols-outlined" aria-hidden="true">redeem</span>
             <span>Especial Navidad</span>
           </div>
-          <h1 class="hero-title">Brindá esta Navidad</h1>
+          <h1 class="hero-title">Todo para tu brindis de Navidad</h1>
           <p class="hero-subtitle">
-            Fernet, whisky, Coronas y todo lo que necesitás para tus fiestas. Armá tu pedido y recibilo en tu casa, retiralo o coordinemos un punto de encuentro.
+            Fernet, whisky, cerveza y todo para tus fiestas. Armá tu pedido y estará listo para el lunes: te lo llevamos o pasás a buscarlo. Si pedís un lunes, lo entregamos ese mismo día.
           </p>
           <a href="#catalogo" class="hero-cta" data-action="ir-categoria" data-categoria="Todos">
-            <span>Ver bebidas</span>
+            <span>Armá tu pedido</span>
             <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
           </a>
         </div>
-        <!-- Ilustración propia (SVG): no depende de fotos externas. Para usar una foto, reemplazá el <svg> por <img src="img/banner.jpg" alt="..."> -->
+        <!-- Ilustración propia (SVG), sin marcas ni fotos externas. Para usar una foto, reemplazá el <svg> por <img src="img/banner.webp" alt="...">. -->
         <div class="hero-media">
-         <img src="img/fer.png" alt="Imagen de bebidas">
+          <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustración navideña con botellas de cerveza, fernet y whisky, un vaso con hielo, un regalo y luces de fiesta">
+            <defs>
+              <linearGradient id="hg-bg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#3B0A1E"/>
+                <stop offset="1" stop-color="#14040C"/>
+              </linearGradient>
+              <linearGradient id="hg-beer" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#B8761A"/>
+                <stop offset="0.5" stop-color="#F2B440"/>
+                <stop offset="1" stop-color="#A5660F"/>
+              </linearGradient>
+              <linearGradient id="hg-dark" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#0E1A14"/>
+                <stop offset="0.5" stop-color="#25402F"/>
+                <stop offset="1" stop-color="#0A130E"/>
+              </linearGradient>
+              <linearGradient id="hg-whisky" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#7A3E0C"/>
+                <stop offset="0.5" stop-color="#D98A2B"/>
+                <stop offset="1" stop-color="#6B340A"/>
+              </linearGradient>
+              <radialGradient id="hg-glow" cx="0.5" cy="0.6" r="0.6">
+                <stop offset="0" stop-color="#FFB347" stop-opacity="0.35"/>
+                <stop offset="1" stop-color="#FFB347" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="600" height="400" fill="url(#hg-bg)"/>
+            <rect width="600" height="400" fill="url(#hg-glow)"/>
+            <!-- estrellas y nieve -->
+            <g fill="#FFF4D6" opacity="0.9">
+              <circle cx="40" cy="120" r="2"/><circle cx="90" cy="70" r="1.6"/><circle cx="120" cy="210" r="1.8"/>
+              <circle cx="500" cy="100" r="2"/><circle cx="560" cy="170" r="1.6"/><circle cx="530" cy="260" r="2"/>
+              <circle cx="70" cy="300" r="1.6"/><circle cx="580" cy="60" r="1.8"/><circle cx="300" cy="60" r="1.5"/>
+            </g>
+            <path d="M80 60l3 8 8 3-8 3-3 8-3-8-8-3 8-3z M520 130l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#FFD27A"/>
+            <!-- guirnalda con luces -->
+            <path d="M-10 30 Q150 90 300 40 T610 40" fill="none" stroke="#2E7D4F" stroke-width="6" stroke-linecap="round"/>
+            <g>
+              <circle cx="80" cy="62" r="7" fill="#FF5A5F"/><circle cx="170" cy="75" r="7" fill="#FFD27A"/>
+              <circle cx="250" cy="58" r="7" fill="#6EE7B7"/><circle cx="340" cy="44" r="7" fill="#FF5A5F"/>
+              <circle cx="430" cy="52" r="7" fill="#FFD27A"/><circle cx="520" cy="46" r="7" fill="#6EE7B7"/>
+            </g>
+            <!-- barra -->
+            <rect x="0" y="330" width="600" height="70" fill="#1B0710"/>
+            <rect x="0" y="326" width="600" height="6" fill="#5C1A33"/>
+            <!-- botella de cerveza -->
+            <g>
+              <path d="M180 326V230q0-18 10-30l4-14v-50h22v50l4 14q10 12 10 30v96z" fill="url(#hg-beer)"/>
+              <rect x="180" y="250" width="40" height="46" fill="#FFF4D6" opacity="0.9"/>
+              <rect x="190" y="262" width="20" height="4" fill="#B8761A"/><rect x="190" y="272" width="20" height="4" fill="#B8761A"/>
+              <rect x="192" y="132" width="16" height="8" fill="#FFD27A"/>
+              <path d="M222 118a14 14 0 1 1 18 18z" fill="#6EE7B7"/>
+            </g>
+            <!-- botella oscura (aperitivo) -->
+            <g>
+              <path d="M262 326V196q0-14 6-24l2-8v-60h24v60l2 8q6 10 6 24v130z" fill="url(#hg-dark)"/>
+              <rect x="258" y="226" width="44" height="64" rx="3" fill="#F4E4B8"/>
+              <circle cx="280" cy="252" r="11" fill="none" stroke="#7A3E0C" stroke-width="3"/>
+              <rect x="268" y="272" width="24" height="4" fill="#7A3E0C"/>
+              <rect x="271" y="104" width="18" height="18" fill="#C9A24B"/>
+            </g>
+            <!-- botella de whisky -->
+            <g>
+              <path d="M322 326V212q0-18 8-28l2-6v-34h26v34l2 6q8 10 8 28v114z" fill="url(#hg-whisky)"/>
+              <rect x="326" y="236" width="44" height="52" rx="3" fill="#2A0F0F"/>
+              <rect x="332" y="246" width="32" height="4" fill="#FFD27A"/><rect x="336" y="258" width="24" height="4" fill="#FFD27A"/>
+              <rect x="337" y="136" width="22" height="16" fill="#3B1A0A"/>
+            </g>
+            <!-- vaso con hielo -->
+            <g>
+              <path d="M394 326l-6-84h66l-6 84z" fill="#FFD9A0" opacity="0.28"/>
+              <path d="M391 290l-3-48h66l-3 48z" fill="#D98A2B" opacity="0.85"/>
+              <rect x="400" y="256" width="20" height="20" rx="3" fill="#FFFFFF" opacity="0.55" transform="rotate(-12 410 266)"/>
+              <rect x="424" y="262" width="18" height="18" rx="3" fill="#FFFFFF" opacity="0.45" transform="rotate(10 433 271)"/>
+              <path d="M394 326l-6-84h66l-6 84z" fill="none" stroke="#FFE3B0" stroke-width="2" opacity="0.7"/>
+            </g>
+            <!-- regalo -->
+            <g>
+              <rect x="120" y="282" width="46" height="44" rx="3" fill="#C8102E"/>
+              <rect x="139" y="282" width="8" height="44" fill="#FFD27A"/>
+              <rect x="118" y="270" width="50" height="16" rx="3" fill="#E0213F"/>
+              <rect x="139" y="270" width="8" height="16" fill="#FFD27A"/>
+              <path d="M143 270q-14-18-22-8t22 8zM143 270q14-18 22-8t-22 8z" fill="none" stroke="#FFD27A" stroke-width="4"/>
+            </g>
+            <!-- adornos colgantes -->
+            <g stroke="#FFD27A" stroke-width="1.5">
+              <line x1="470" y1="48" x2="470" y2="110"/><line x1="505" y1="50" x2="505" y2="150"/>
+            </g>
+            <circle cx="470" cy="122" r="13" fill="#C8102E"/><circle cx="505" cy="162" r="13" fill="#2E7D4F"/>
+            <rect x="466" y="106" width="8" height="5" fill="#FFD27A"/><rect x="501" y="146" width="8" height="5" fill="#FFD27A"/>
+          </svg>
         </div>
       </section>
 
@@ -101,9 +191,13 @@
 
       <!-- Catálogo (se filtra por categoría o búsqueda) -->
       <section id="catalogo" aria-labelledby="heading-productos" class="section-block">
+        <p class="notice notice--festive" id="aviso-fiestas">
+          <span class="material-symbols-outlined" aria-hidden="true">sell</span>
+          <span><strong>Precios de fiestas.</strong> Estos precios están disponibles solo durante las fiestas.</span>
+        </p>
         <div class="section-header">
           <div class="section-title-wrap">
-            <h2 id="heading-productos" class="section-title">Esenciales de la Semana</h2>
+            <h2 id="heading-productos" class="section-title">Nuestras bebidas</h2>
           </div>
           <span id="catalog-meta" class="section-meta" role="status"></span>
         </div>
@@ -133,7 +227,7 @@
             <span class="material-symbols-outlined" aria-hidden="true">local_shipping</span>
             <h3>Entrega o retiro</h3>
           </div>
-          <p class="footer-text">Podés elegir cómo recibirlo:</p>
+          <p class="footer-text"><strong>Entregamos y retiramos solo los lunes.</strong> Armá tu pedido y estará listo para ese día; si pedís un lunes, lo entregamos ese mismo día. Elegí cómo recibirlo:</p>
           <ul class="footer-list">
             <li>Te lo dejamos en tu casa.</li>
             <li>Pasás a buscarlo por el local.</li>
@@ -213,6 +307,10 @@
     </div>
 
     <div id="cart-foot" class="drawer-foot" hidden>
+      <p id="cart-day-note" class="notice notice--compact notice--day">
+        <span class="material-symbols-outlined" aria-hidden="true">event</span>
+        <span class="day-text"></span>
+      </p>
       <p id="cart-alcohol-note" class="notice notice--compact" hidden>
         <span class="material-symbols-outlined" aria-hidden="true">info</span>
         <span class="alcohol-text"></span>
